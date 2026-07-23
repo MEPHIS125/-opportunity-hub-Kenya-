@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>OpportunityHub Kenya | Your Future Starts Here</title>
+
+  <meta
+    name="description"
+    content="Discover jobs, scholarships, internships, study abroad opportunities, funding and career resources in Kenya and beyond."
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #0b1f3a;
+      --secondary: #123b6d;
+      --accent: #00c2ff;
+      --green: #19c37d;
+      --orange: #ff9f43;
+      --purple: #8b5cf6;
+      --light: #f5f8fc;
+      --dark: #0b1220;
+      --text: #243247;
+      --muted: #6b778c;
+      --white: #ffffff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      background: var(--primary);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #eaf3ff;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .menu-btn {
+      display: none;
+      border: none;
+      background: transparent;
+      color: white;
+      font-size: 1.7rem;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(0,194,255,0.25), transparent 30%),
+        linear-gradient(135deg, #07182f, #123b6d);
+      color: white;
+      padding: 100px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1.05;
+      margin-bottom: 24px;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 650px;
+      font-size: 1.15rem;
+      color: #d9e7f8;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #061425;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,194,255,0.3);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.4);
+      color: white;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.18);
+    }
+
+    /* SEARCH */
+
+    .search-box {
+      background: white;
+      padding: 18px;
+      border-radius: 18px;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.2);
+    }
+
+    .search-box h3 {
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-row input {
+      flex: 1;
+      padding: 14px;
+      border: 1px solid #d8e0ea;
+      border-radius: 9px;
+      outline: none;
+    }
+
+    .search-row button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0 20px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 80px 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font-size: 2.3rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    /* CATEGORY CARDS */
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .category-card {
+      background: white;
+      padding: 28px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(12, 34, 60, 0.06);
+      transition: 0.3s;
+      border: 1px solid #e9eef5;
+    }
+
+    .category-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(12, 34, 60, 0.12);
+    }
+
+    .category-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+      background: #eaf7ff;
+    }
+
+    .category-card h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .category-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* OPPORTUNITIES */
+
+    .opportunity-section {
+      background: white;
+    }
+
+    .filters {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+
+    .filters select {
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #dce4ee;
+      background: white;
+    }
+
+    .opportunity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .opportunity-card {
+      border: 1px solid #e5eaf1;
+      border-radius: 16px;
+      padding: 24px;
+      background: white;
+      transition: 0.3s;
+    }
+
+    .opportunity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      background: #eaf7ff;
+      color: #0876a8;
+      margin-bottom: 12px;
+    }
+
+    .opportunity-card h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .opportunity-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .deadline {
+      color: #d35400 !important;
+      font-weight: bold;
+    }
+
+    .apply-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: white;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+
+    /* CTA */
+
+    .cta {
+      background: linear-gradient(135deg, #0b1f3a, #123b6d);
+      color: white;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      max-width: 650px;
+      margin: 0 auto 25px;
+      color: #d7e5f4;
+    }
+
+    .newsletter {
+      max-width: 650px;
+      margin: 30px auto 0;
+      display: flex;
+      background: white;
+      padding: 8px;
+      border-radius: 12px;
+    }
+
+    .newsletter input {
+      flex: 1;
+      border: none;
+      padding: 12px;
+      outline: none;
+    }
+
+    .newsletter button {
+      background: var(--accent);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #061120;
+      color: #b9c6d6;
+      padding: 50px 24px 20px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-grid h3 {
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    .footer-grid a {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid a:hover {
+      color: var(--accent);
+    }
+
+    .copyright {
+      max-width: 1200px;
+      margin: 35px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid #1d2b3c;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .opportunity-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        background: var(--primary);
+        flex-direction: column;
+        padding: 25px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .hero {
+        padding-top: 70px;
+      }
+
+      .category-grid,
+      .opportunity-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-row {
+        flex-direction: column;
+      }
+
+      .search-row button {
+        padding: 14px;
+      }
+
+      .newsletter {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .newsletter button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+
+    <a href="#" class="logo">
+      🚀 Opportunity<span>Hub</span>
+    </a>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#categories">Opportunities</a></li>
+      <li><a href="#jobs">Jobs</a></li>
+      <li><a href="#scholarships">Scholarships</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#community">Community</a></li>
+    </ul>
+
+  </nav>
+</header>
+
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <div>
+
+      <h1>
+        Your Future
+        <span>Starts Here.</span>
+      </h1>
+
+      <p>
+        Discover jobs, scholarships, internships, study abroad programs,
+        funding opportunities and career resources — all in one place.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#jobs" class="btn btn-primary">
+          Explore Opportunities
+        </a>
+
+        <a href="#categories" class="btn btn-outline">
+          Browse Categories
+        </a>
+      </div>
+
+    </div>
+
+
+    <div class="search-box">
+
+      <h3>🔎 What opportunity are you looking for?</h3>
+
+      <div class="search-row">
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Try: Germany scholarships..."
+        />
+
+        <button onclick="searchOpportunities()">
+          Search
+        </button>
+
+      </div>
+
+      <p
+        id="searchResult"
+        style="margin-top:12px;color:#6b778c;font-size:14px;"
+      ></p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section id="categories">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <h2>Explore Opportunities</h2>
+
+      <p>
+        Everything you need to take your next step.
+      </p>
+
+    </div>
+
+
+    <div class="category-grid">
+
+      <a href="#jobs" class="category-card">
+
+        <div class="category-icon">💼</div>
+
+        <h3>Jobs</h3>
+
+        <p>
+          Find employment opportunities in Kenya and around the world.
+        </p>
+
+      </a>
+
+
+      <a href="#scholarships" class="category-card">
+
+        <div class="category-icon">🎓</div>
+
+        <h3>Scholarships</h3>
+
+        <p>
+          Discover scholarships and fully funded education opportunities.
+        </p>
+
+      </a>
+
+
+      <a href="#study" class="category-card">
+
+        <div class="category-icon">🌍</div>
+
+        <h3>Study Abroad</h3>
+
+        <p>
+          Explore international universities and study opportunities.
+        </p>
+
+      </a>
+
+
+      <a href="#funding" class="category-card">
+
+        <div class="category-icon">💰</div>
+
+        <h3>Funding</h3>
+
+        <p>
+          Find grants, business funding and entrepreneurship programs.
+        </p>
+
+      </a>
+
+
+      <a href="#jobs" class="category-card">
+
+        <div class="category-icon">✈️</div>
+
+        <h3>Work Abroad</h3>
+
+        <p>
+          Explore international careers and overseas opportunities.
+        </p>
+
+      </a>
+
+
+      <a href="#resources" class="category-card">
+
+        <div class="category-icon">📚</div>
+
+        <h3>Career Resources</h3>
+
+        <p>
+          Improve your CV, interviews, research and career skills.
+        </p>
+
+      </a>
+
+
+      <a href="#community" class="category-card">
+
+        <div class="category-icon">👥</div>
+
+        <h3>Community</h3>
+
+        <p>
+          Connect with people and share knowledge about opportunities.
+        </p>
+
+      </a>
+
+
+      <a href="#funding" class="category-card">
+
+        <div class="category-icon">🚀</div>
+
+        <h3>Business Ideas</h3>
+
+        <p>
+          Discover ideas, competitions and opportunities for entrepreneurs.
+        </p>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- OPPORTUNITIES -->
+
+<section class="opportunity-section" id="jobs">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <h2>Featured Opportunities</h2>
+
+      <p>
+        Start exploring what's available.
+      </p>
+
+    </div>
+
+
+    <div class="filters">
+
+      <select id="categoryFilter" onchange="filterOpportunities()">
+
+        <option value="all">All Categories</option>
+
+        <option value="job">Jobs</option>
+
+        <option value="scholarship">Scholarships</option>
+
+        <option value="internship">Internships</option>
+
+        <option value="abroad">Study Abroad</option>
+
+      </select>
+
+
+      <select id="locationFilter" onchange="filterOpportunities()">
+
+        <option value="all">All Locations</option>
+
+        <option value="kenya">Kenya</option>
+
+        <option value="abroad">Abroad</option>
+
+      </select>
+
+    </div>
+
+
+    <div class="opportunity-grid" id="opportunityGrid">
+
+
+      <article
+        class="opportunity-card"
+        data-category="job"
+        data-location="kenya"
+      >
+
+        <span class="tag">💼 JOB</span>
+
+        <h3>Administrative Assistant</h3>
+
+        <p>📍 Nairobi, Kenya</p>
+
+        <p>
+          An exciting opportunity for an organized professional
+          with administrative and records management skills.
+        </p>
+
+        <p class="deadline">
+          ⏰ Deadline: Coming Soon
+        </p>
+
+        <a href="#" class="apply-btn">
+          View Opportunity →
+        </a>
+
+      </article>
+
+
+      <article
+        class="opportunity-card"
+        data-category="scholarship"
+        data-location="abroad"
+      >
+
+        <span class="tag">🎓 SCHOLARSHIP</span>
+
+        <h3>International Scholarship</h3>
+
+        <p>🌍 Europe</p>
+
+        <p>
+          Explore international scholarship opportunities
+          for students looking to study abroad.
+        </p>
+
+        <p class="deadline">
+          ⏰ Deadline: Check Listing
+        </p>
+
+        <a href="#" class="apply-btn">
+          View Opportunity →
+        </a>
+
+      </article>
+
+
+      <article
+        class="opportunity-card"
+        data-category="internship"
+        data-location="kenya"
+      >
+
+        <span class="tag">🚀 INTERNSHIP</span>
+
+        <h3>Graduate Internship Program</h3>
+
+        <p>📍 Kenya</p>
+
+        <p>
+          Build valuable professional experience through
+          an internship opportunity for graduates.
+        </p>
+
+        <p class="deadline">
+          ⏰ Deadline: Coming Soon
+        </p>
+
+        <a href="#" class="apply-btn">
+          View Opportunity →
+        </a>
+
+      </article>
+
+
+      <article
+        class="opportunity-card"
+        data-category="abroad"
+        data-location="abroad"
+      >
+
+        <span class="tag">🌍 STUDY ABROAD</span>
+
+        <h3>Study in Germany</h3>
+
+        <p>🇩🇪 Germany</p>
+
+        <p>
+          Explore universities, scholarships and study pathways
+          available to international students.
+        </p>
+
+        <p class="deadline">
+          ⏰ Intake: Check Listing
+        </p>
+
+        <a href="#" class="apply-btn">
+          Explore →
+        </a>
+
+      </article>
+
+
+      <article
+        class="opportunity-card"
+        data-category="job"
+        data-location="abroad"
+      >
+
+        <span class="tag">✈️ WORK ABROAD</span>
+
+        <h3>International Job Opportunities</h3>
+
+        <p>🌍 International</p>
+
+        <p>
+          Discover international employment opportunities
+          and career pathways.
+        </p>
+
+        <p class="deadline">
+          ⏰ Deadline: Check Listing
+        </p>
+
+        <a href="#" class="apply-btn">
+          View Opportunity →
+        </a>
+
+      </article>
+
+
+      <article
+        class="opportunity-card"
+        data-category="scholarship"
+        data-location="kenya"
+      >
+
+        <span class="tag">📚 EDUCATION</span>
+
+        <h3>Education Support Program</h3>
+
+        <p>📍 Kenya</p>
+
+        <p>
+          Find education support and funding opportunities
+          for eligible students.
+        </p>
+
+        <p class="deadline">
+          ⏰ Deadline: Coming Soon
+        </p>
+
+        <a href="#" class="apply-btn">
+          Learn More →
+        </a>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- STUDY -->
+
+<section id="study">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <h2>🌍 Your Global Future</h2>
+
+      <p>
+        Explore study and career opportunities beyond Kenya.
+      </p>
+
+    </div>
+
+    <div class="category-grid">
+
+      <div class="category-card">
+
+        <div class="category-icon">🇩🇪</div>
+
+        <h3>Germany</h3>
+
+        <p>
+          Explore study, work and career pathways.
+        </p>
+
+      </div>
+
+      <div class="category-card">
+
+        <div class="category-icon">🇫🇮</div>
+
+        <h3>Finland</h3>
+
+        <p>
+          Discover universities and international education.
+        </p>
+
+      </div>
+
+      <div class="category-card">
+
+        <div class="category-icon">🇨🇦</div>
+
+        <h3>Canada</h3>
+
+        <p>
+          Explore study and professional opportunities.
+        </p>
+
+      </div>
+
+      <div class="category-card">
+
+        <div class="category-icon">🇬🇧</div>
+
+        <h3>United Kingdom</h3>
+
+        <p>
+          Find scholarships and education opportunities.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FUNDING -->
+
+<section id="funding" class="opportunity-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <h2>💰 Funding & Business</h2>
+
+      <p>
+        Discover resources to help you start or grow.
+      </p>
+
+    </div>
+
+    <div class="category-grid">
+
+      <div class="category-card">
+
+        <div class="category-icon">🏦</div>
+
+        <h3>Business Funding</h3>
+
+        <p>
+          Discover funding programs and financing opportunities.
+        </p>
+
+      </div>
+
+      <div class="category-card">
+
+        <div class="category-icon">🚀</div>
+
+        <h3>Startup Opportunities</h3>
+
+        <p>
+          Find competitions, accelerators and entrepreneurship programs.
+        </p>
+
+      </div>
+
+      <div class="category-card">
+
+        <div class="category-icon">📈</div>
+
+        <h3>Business Ideas</h3>
+
+        <p>
+          Explore practical ideas and resources for entrepreneurs.
+        </p>
+
+      </div>
+
+      <div class="category-card">
+
+        <div class="category-icon">🤝</div>
+
+        <h3>Partnerships</h3>
+
+        <p>
+          Connect with organizations and business support programs.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- RESOURCES -->
+
+<section id="resources">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <h2>📚 Career Resources</h2>
+
+      <p>
+        Tools to help you move forward.
+      </p>
+
+    </div>
+
+    <div class="category-grid">
+
+      <div class="category-card">
+
+        <div class="category-icon">📄</div>
+
+        <h3>CV & Resume</h3>
+
+        <p>
+          Learn how to create a professional CV that gets attention.
+        </p>
+
+      </div>
+
+      <div class="category-card">
+
+        <div class="category-icon">✍️</div>
+
+        <h3>Cover Letters</h3>
+
+        <p>
+          Improve your applications with better cover letters.
+        </p>
+
+      </div>
+
+      <div class="category-card">
+
+        <div class="category-icon">🎤</div>
+
+        <h3>Interview Preparation</h3>
+
+        <p>
+          Prepare for interviews and build your confidence.
+        </p>
+
+      </div>
+
+      <div class="category-card">
+
+        <div class="category-icon">🧠</div>
+
+        <h3>Research & Academic Skills</h3>
+
+        <p>
+          Improve your research, writing and referencing skills.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- COMMUNITY -->
+
+<section id="community" class="cta">
+
+  <div class="container">
+
+    <h2>Join the OpportunityHub Community</h2>
+
+    <p>
+      Stay informed about new opportunities and connect with
+      people working toward a better future.
+    </p>
+
+    <div class="newsletter">
+
+      <input
+        type="email"
+        id="emailInput"
+        placeholder="Enter your email address"
+      />
+
+      <button onclick="subscribe()">
+        Get Alerts
+      </button>
+
+    </div>
+
+    <p id="subscribeMessage" style="margin-top:15px;"></p>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="footer-grid">
+
+    <div>
+
+      <h3>🚀 OpportunityHub Kenya</h3>
+
+      <p>
+        Connecting people to jobs, scholarships, education,
+        funding and global opportunities.
+      </p>
+
+    </div>
+
+
+    <div>
+
+      <h3>Explore</h3>
+
+      <a href="#jobs">Jobs</a>
+      <a href="#scholarships">Scholarships</a>
+      <a href="#study">Study Abroad</a>
+      <a href="#funding">Funding</a>
+
+    </div>
+
+
+    <div>
+
+      <h3>Resources</h3>
+
+      <a href="#resources">CV Resources</a>
+      <a href="#resources">Interview Tips</a>
+      <a href="#resources">Academic Resources</a>
+
+    </div>
+
+
+    <div>
+
+      <h3>Community</h3>
+
+      <a href="#community">Join Community</a>
+      <a href="#community">Email Alerts</a>
+      <a href="#">Contact Us</a>
+
+    </div>
+
+  </div>
+
+
+  <div class="copyright">
+
+    © 2026 OpportunityHub Kenya. All rights reserved.
+
+  </div>
+
+</footer>
+
+
+<script>
+
+  /* MOBILE MENU */
+
+  function toggleMenu() {
+
+    document
+      .getElementById("navLinks")
+      .classList.toggle("active");
+
+  }
+
+
+  /* SEARCH */
+
+  function searchOpportunities() {
+
+    const input =
+      document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const result =
+      document.getElementById("searchResult");
+
+    if (!input) {
+
+      result.textContent =
+        "Please enter what you're looking for.";
+
+      return;
+
+    }
+
+    const cards =
+      document.querySelectorAll(".opportunity-card");
+
+    let found = 0;
+
+    cards.forEach(card => {
+
+      const text =
+        card.textContent.toLowerCase();
+
+      if (text.includes(input)) {
+
+        card.style.display = "block";
+
+        found++;
+
+      } else {
+
+        card.style.display = "none";
+
+      }
+
+    });
+
+    document
+      .getElementById("jobs")
+      .scrollIntoView({
+        behavior: "smooth"
+      });
+
+    result.textContent =
+      found +
+      " matching opportunity card(s) found.";
+
+  }
+
+
+  /* FILTER */
+
+  function filterOpportunities() {
+
+    const category =
+      document
+        .getElementById("categoryFilter")
+        .value;
+
+    const location =
+      document
+        .getElementById("locationFilter")
+        .value;
+
+    const cards =
+      document.querySelectorAll(".opportunity-card");
+
+    cards.forEach(card => {
+
+      const cardCategory =
+        card.dataset.category;
+
+      const cardLocation =
+        card.dataset.location;
+
+      const categoryMatch =
+        category === "all" ||
+        cardCategory === category;
+
+      const locationMatch =
+        location === "all" ||
+        cardLocation === location;
+
+      if (categoryMatch && locationMatch) {
+
+        card.style.display = "block";
+
+      } else {
+
+        card.style.display = "none";
+
+      }
+
+    });
+
+  }
+
+
+  /* NEWSLETTER */
+
+  function subscribe() {
+
+    const email =
+      document
+        .getElementById("emailInput")
+        .value
+        .trim();
+
+    const message =
+      document
+        .getElementById("subscribeMessage");
+
+    if (!email || !email.includes("@")) {
+
+      message.textContent =
+        "Please enter a valid email address.";
+
+      return;
+
+    }
+
+    message.textContent =
+      "Thanks! You're on the OpportunityHub alerts list.";
+
+    document
+      .getElementById("emailInput")
+      .value = "";
+
+  }
+
+</script>
+
+</body>
+</html>
